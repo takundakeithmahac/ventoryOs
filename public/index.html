@@ -117,7 +117,6 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
       <div class="muted small">Prices every late item in dollars of delay, ranks the cheapest way to protect each energization date, and explains each choice.</div>
     </div>
     <div style="display:grid;gap:6px;justify-items:end">
-      <span class="badge" id="dataBadge">Sample portfolio · fictional data</span>
       <span class="muted small num" id="metaLine"></span>
     </div>
   </header>
@@ -279,9 +278,6 @@ function renderInputs(){
       renderInputs(); run(); }; rd.readAsText(file);
   }));
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { const k = b.dataset.view; state.open[k] = !state.open[k]; renderInputs(); }));
-  const n = Object.keys(state.user).length;
-  $('dataBadge').textContent = n ? 'Your data · ' + n + ' of 3 files uploaded' : 'Sample portfolio · fictional data';
-  $('dataBadge').className = 'badge' + (n ? ' user' : '');
 }
 
 async function run(){
