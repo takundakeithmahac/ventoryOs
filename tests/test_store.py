@@ -65,7 +65,15 @@ def test_supabase_store_round_trip_matches_sqlite(tmp_path, sample_audit):
     assert d1["audit"]["assumptions"] == d2["audit"]["assumptions"] == sample_audit.model.assumptions
     method, url, headers = fake.calls[0]
     assert url.startswith("https://proj.supabase.co/rest/v1/lg_audit")
-    assert headers["apikey"] == "service-key" and headers["Authorization"] == "Bearer service-key"
+    assert headers["apikey"] == "service-key" and "Authorization" not in headers
+
+
+def test_supabase_headers_by_key_kind():
+    for key, auth in [("eyJhbGciOiJIUzI1NiJ9.x.y", "Bearer eyJhbGciOiJIUzI1NiJ9.x.y"), ("sb_secret_abc", None)]:
+        fake = FakePostgREST()
+        store.SupabaseStore("https://x.supabase.co", key, http=fake).list_audits()
+        h = fake.calls[0][2]
+        assert h["apikey"] == key and h.get("Authorization") == auth
 
 
 def test_supabase_store_rolls_back_a_half_saved_audit(sample_audit):

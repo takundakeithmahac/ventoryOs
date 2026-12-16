@@ -177,7 +177,9 @@ class SupabaseStore:
 
     def _req(self, method, table, query=None, body=None, prefer=None):
         url = self.base + table + ("?" + urllib.parse.urlencode(query) if query else "")
-        headers = {"apikey": self.key, "Authorization": f"Bearer {self.key}", "Content-Type": "application/json", "Accept": "application/json"}
+        headers = {"apikey": self.key, "Content-Type": "application/json", "Accept": "application/json"}
+        if self.key.startswith("eyJ"):  # legacy service_role JWT; new sb_secret_ keys go in apikey only
+            headers["Authorization"] = f"Bearer {self.key}"
         if prefer:
             headers["Prefer"] = prefer
         status, data = self.http(method, url, headers, json.dumps(body).encode() if body is not None else None)
