@@ -424,7 +424,7 @@ $('actSample').addEventListener('click', async () => backtest(await (await fetch
 
 // ---------- Value Ledger ----------
 const led = { status: null, open: null };
-const ledHeaders = () => { const k = $('ledKey').value; sessionStorage.setItem('lgKey', k); return k ? {'X-Ledger-Key': k} : {}; };
+const ledHeaders = () => { const k = $('ledKey').value.trim(); sessionStorage.setItem('lgKey', k); return k ? {'X-Ledger-Key': k} : {}; };
 async function ledFetch(url, opts){
   const res = await fetch(url, Object.assign({}, opts, {headers: Object.assign({'Content-Type':'application/json'}, ledHeaders())}));
   const data = await res.json().catch(() => ({errors:['The server sent an unreadable reply.']}));

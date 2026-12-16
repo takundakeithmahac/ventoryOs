@@ -64,12 +64,12 @@ def _ledger_store(headers, env):
     s = store.store_from_env(env)
     if s is None:
         raise Denied(503, "The Value Ledger is not configured on this server. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.")
-    key = env.get("LEDGER_ACCESS_KEY")
+    key = (env.get("LEDGER_ACCESS_KEY") or "").strip()  # pasted values often carry a stray newline or space
     if not key:
         if env.get("LINEGUARD_DEV") == "1":
             return s
         raise Denied(503, "The Value Ledger is locked: set LEDGER_ACCESS_KEY on the server.")
-    given = _header(headers, "X-Ledger-Key") or ""
+    given = (_header(headers, "X-Ledger-Key") or "").strip()
     if not hmac.compare_digest(given.encode(), key.encode()):
         raise Denied(401, "Wrong or missing ledger access key.")
     return s

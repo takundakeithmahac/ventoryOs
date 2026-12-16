@@ -122,6 +122,8 @@ def test_ledger_access_key(tmp_path):
     assert handle_ledger("GET", "", env=env)[0] == 401
     assert handle_ledger("GET", "", headers={"X-Ledger-Key": "wrong"}, env=env)[0] == 401
     assert handle_ledger("GET", "", headers={"x-ledger-key": "s3cret"}, env=env)[0] == 200
+    assert handle_ledger("GET", "", headers={"X-Ledger-Key": " s3cret "}, env=env)[0] == 200
+    assert handle_ledger("GET", "", headers={"X-Ledger-Key": "s3cret"}, env={**env, "LEDGER_ACCESS_KEY": "s3cret\n"})[0] == 200
     status, _, data, _ = handle(audit_body(save=True), headers={"X-Ledger-Key": "wrong"}, env=env)
     assert status == 401
 
